@@ -1,4 +1,4 @@
-﻿import { rwcDb } from '@/db/rwcDb';
+import { rwcDb } from '@/db/rwcDb';
 import { mapPayloadToSnakeCase, supabase } from '@/lib/supabaseClient';
 import type { SyncQueueItem } from '@/types/rwc';
 
@@ -92,7 +92,7 @@ async function executeQueueDrain(forceAllDue: boolean): Promise<SyncResult> {
           });
 
           if (item.entityType === 'lesson_entry') {
-            await rwcDb.lessonEntries.update(item.entityId, { syncStatus: 2 });
+            await rwcDb.lessonEntries.update(item.entityId, { syncStatus: (!navigator.onLine || errorMessage.toLowerCase().includes('failed to fetch') || errorMessage.toLowerCase().includes('networkerror')) ? 0 : 2 });
           }
         });
       }
