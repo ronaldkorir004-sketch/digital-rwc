@@ -1,4 +1,4 @@
-﻿import Dexie, { type Table } from 'dexie';
+import Dexie, { type Table } from 'dexie';
 import type { LessonEntry, Scheme, SyncQueueItem, SyncStatusCode } from '@/types/rwc';
 
 export class RwcDatabase extends Dexie {
@@ -57,5 +57,5 @@ export async function saveLessonEntryOffline(
 }
 
 export async function getPendingSyncCount(): Promise<number> {
-  return rwcDb.lessonEntries.where('syncStatus').anyOf([0, 2]).count();
+  return rwcDb.syncQueue.count();
 }

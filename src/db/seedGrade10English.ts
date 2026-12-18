@@ -1,4 +1,4 @@
-﻿import { rwcDb } from '@/db/rwcDb';
+import { rwcDb } from '@/db/rwcDb';
 import type { LessonEntry, Scheme } from '@/types/rwc';
 
 export async function seedGrade10EnglishScheme(): Promise<{
@@ -10,7 +10,7 @@ export async function seedGrade10EnglishScheme(): Promise<{
 
   const scheme: Scheme = {
     id: schemeId,
-    title: 'Grade 10 English — Term 1 Scheme of Work',
+    title: 'Grade 10 English � Term 1 Scheme of Work',
     curriculum: 'CBC',
     subject: 'English',
     gradeOrForm: 'Grade 10',
